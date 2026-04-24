@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>114-2 高三統測後生涯輔導時程表</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=PingFang+TC:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;700&display=swap');
+
+        :root {
+            --macos-bg: #f5f5f7;
+            --macos-window: rgba(255, 255, 255, 0.75);
+            --macos-border: rgba(0, 0, 0, 0.1);
+            --accent-blue: #007aff;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            font-family: 'PingFang TC', 'Noto Sans TC', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #1d1d1f;
+        }
+
+        /* macOS Window Frame */
+        .window {
+            background: var(--macos-window);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 14px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.15), 0 0 0 1px var(--macos-border);
+            width: 100%;
+            max-width: 1000px;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: window-appear 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes window-appear {
+            from { opacity: 0; transform: scale(0.98) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Title Bar */
+        .title-bar {
+            height: 48px;
+            background: rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            border-bottom: 1px solid var(--macos-border);
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .dots { display: flex; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background: #ff5f56; border: 0.5px solid #e0443e; }
+        .dot-yellow { background: #ffbd2e; border: 0.5px solid #dea123; }
+        .dot-green { background: #27c93f; border: 0.5px solid #1aab29; }
+
+        .window-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #3a3a3c;
+            white-space: nowrap;
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+        }
+
+        /* Custom Scrollbar */
+        .content::-webkit-scrollbar { width: 8px; }
+        .content::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.12);
+            border-radius: 10px;
+        }
+
+        .month-header {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 32px 0 16px 0;
+            color: #1d1d1f;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .month-header::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(0,0,0,0.06);
+        }
+
+        /* Event Card */
+        .event-card {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.2s ease;
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .event-card:hover {
+            background: white;
+            transform: scale(1.01);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .event-date {
+            text-align: center;
+        }
+        .date-main { font-size: 1.2rem; font-weight: 700; color: var(--accent-blue); }
+        .date-period { 
+            font-size: 0.75rem; 
+            color: #ffffff; 
+            background: var(--accent-blue);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-top: 4px;
+            display: inline-block;
+        }
+
+        .event-info h3 {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            color: #1d1d1f;
+        }
+
+        .event-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: #6e6e73;
+        }
+
+        .detail-item { display: flex; align-items: center; gap: 4px; }
+
+        .event-tag {
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .tag-blue { background: #e1f5fe; color: #0288d1; }
+        .tag-red { background: #ffebee; color: #d32f2f; }
+        .tag-purple { background: #f3e5f5; color: #7b1fa2; }
+        .tag-gray { background: #f2f2f7; color: #6e6e73; }
+
+        @media (max-width: 768px) {
+            .event-card {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 20px;
+            }
+            .event-date { text-align: left; display: flex; align-items: center; gap: 10px; }
+            .date-period { margin-top: 0; }
+            .window-title { display: none; }
+            .content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="window">
+    <div class="title-bar">
+        <div class="dots">
+            <div class="dot dot-red"></div>
+            <div class="dot dot-yellow"></div>
+            <div class="dot dot-green"></div>
+        </div>
+        <div class="window-title">Calendar — 114-2 高三生涯輔導活動時程</div>
+    </div>
+
+    <div class="content">
+        <header class="mb-10">
+            <h1 class="text-4xl font-bold tracking-tight">生涯輔導時程表</h1>
+            <p class="text-gray-500 mt-2 font-medium">統測後活動彙整｜更新日期 115.4.23</p>
+        </header>
+
+        <!-- April Section -->
+        <div class="month-header">4 月</div>
+        
+        <div class="event-card">
+            <div class="event-date">
+                <div class="date-main">4/22</div>
+                <div class="date-period">整天</div>
+            </div>
+            <div class="event-info">
+                <h3>科技繁星網路選填登記</h3>
+                <div class="event-details">
+                    <span class="detail-item"><i class="fa-solid fa-user"></i> 全高三</span>
+                    <span class="detail-item"><i class="fa-solid fa-location-dot"></i> 線上作業</span>
+                </div>
+            </div>
+            <span class="event-tag tag-blue">註冊組</span>
+        </div>
+
+        <div class="event-card">
+            <div class="event-date">
+                <div class="date-main">4/22</div>
+                <div class="date-period">午休</div>
+            </div>
+            <div class="event-info">
+                <h3>技優甄審升學管道說明會</h3>
+                <div class="event-details">
+                    <span class="detail-item"><i class="fa-solid fa-location-dot"></i> 行政大樓3F團輔室</span>
+                </div>
+            </div>
+            <span class="event-tag tag-purple">輔導室</span>
+        </div>
+
+        <div class="event-card">
+            <div class="event-date">
+                <div class="date-main">4/28</div>
+                <div class="date-period">第7節</div>
+            </div>
+            <div class="event-info">
+                <h3>升學講座：推甄/分發/獨招資訊</h3>
+                <div class="event-details">
+                    <span class="detail-item"><i class="fa-solid fa-location-dot"></i> 5F展演教室</span>
+                    <span class="detail-item"><i class="fa-solid fa-user"></i> 高三學生</span>
+                </div>
+            </div>
+            <span class="event-tag tag-purple">輔導室</span>
+        </div>
+
+        <!-- May Section -->
+        <div class="month-header">5 月</div>
+
+        <div class="event-card">
+            <div class="event-date">
+                <div class="date-main">5/4</div>
+                <div class="date-period">第2-7節</div>
+            </div>
+            <div class="event-info">
+                <h3>大學校系宣導 (勤益/南應/弘光)</h3>
+                <div class="event-details">
+                    <span class="detail-item"><i class="fa-solid fa-location-dot"></i> 圖書館/展演教室</span>
+                    <span class="detail-item"><i class="fa-solid fa-circle-info"></i> 依各群科安排節次</span>
+                </div>
+            </div>
+            <span class="event-tag tag-blue">實習/輔導</span>
+        </div>
+
+        <div class="event-card">
+            <div class="event-date">
+                <div class="date-main">5/7</div>
+                <div class="date-period">2,3,6,7節</div>
+            </div>
+            <div class="event-info">
+                <h3>南台科大各系宣導</h3>
+                <div class="event-details">
+                    <span class="detail-item"><i class="fa-solid fa-location-dot"></i> 5F展演教室</span>
+                    <span class="detail-item"><i class="fa-solid fa-tags"></i> 商管/設計/家政</span>
+                </div>
+            </div>
+            <span class="event-tag tag-purple">輔導室</span>
+        </div>
+
+        <div class="event-card">
+            <div class="event-date">
+                <div class="date-main">5/13</div>
+                <div class="date-period">14:00止</div>
+            </div>
+            <div class="event-info">
+                <h3>檔案勾選截止 & 高三補考</h3>
+                <div class="event-details">
+                    <span class="detail-item"><i class="fa-solid fa-clock"></i> 務必於14:00前完成勾選</span>
+                </div>
+            </div>
+            <span class="event-tag tag-red">註冊組</span>
+        </div>
+
+        <div class="event-card">
+            <div class="event-date">
+                <div class="date-main">5/22</div>
+                <div class="date-period">第5節</div>
+            </div>
+            <div class="event-info">
+                <h3>求職防詐騙劇團宣導</h3>
+                <div class="event-details">
+                    <span class="detail-item"><i class="fa-solid fa-location-dot"></i> 禮堂</span>
+                </div>
+            </div>
+            <span class="event-tag tag-gray">就業組</span>
+        </div>
+
+        <div class="event-card">
+            <div class="event-date">
+                <div class="date-main">5/27</div>
+                <div class="date-period">第2節</div>
+            </div>
+            <div class="event-info">
+                <h3>推甄模擬面試流程說明會</h3>
+                <div class="event-details">
+                    <span class="detail-item"><i class="fa-solid fa-location-dot"></i> 5F展演教室</span>
+                </div>
+            </div>
+            <span class="event-tag tag-purple">輔導室</span>
+        </div>
+
+        <!-- June Section -->
+        <div class="month-header">6 月</div>
+
+        <div class="event-card">
+            <div class="event-date" style="background:#fff2f2; border-radius:8px;">
+                <div class="date-main" style="color:#d32f2f;">6/1</div>
+                <div class="date-period" style="background:#d32f2f;">整天</div>
+            </div>
+            <div class="event-info">
+                <h3 style="color:#d32f2f;">🎓 畢業典禮 (上午預演/下午正式)</h3>
+                <div class="event-details">
+                    <span class="detail-item"><i class="fa-solid fa-location-dot"></i> 禮堂</span>
+                </div>
+            </div>
+            <span class="event-tag tag-red">學務處</span>
+        </div>
+
+        <div class="event-card">
+            <div class="event-date">
+                <div class="date-main">6/11</div>
+                <div class="date-period">第6-7節</div>
+            </div>
+            <div class="event-info">
+                <h3>高三統測甄選「正式模擬面試」</h3>
+                <div class="event-details">
+                    <span class="detail-item"><i class="fa-solid fa-location-dot"></i> 各指定教室</span>
+                    <span class="detail-item"><i class="fa-solid fa-user-tie"></i> 聘請大學教授評分</span>
+                </div>
+            </div>
+            <span class="event-tag tag-purple">輔導室</span>
+        </div>
+
+        <footer class="mt-20 text-center text-gray-400 text-xs pb-10">
+            <p>114學年度第二學期高三統測後時程管理系統</p>
+            <p class="mt-1">Designed with macOS style by FunFun.AI</p>
+        </footer>
+    </div>
+</div>
+
+</body>
+</html>
